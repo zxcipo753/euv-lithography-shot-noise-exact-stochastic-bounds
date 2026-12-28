@@ -1,0 +1,755 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=157mm,textheight=239mm,centering,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Line breaks in a four-corner Poisson model of EUV lithography},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Crossing probabilities for overlapping Poisson counts},
+  pdfkeywords={EUV lithography, shot noise, dependent percolation, Poisson approximation}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Wit}{\mathcal{W}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\widowpenalty=5000
+\clubpenalty=5000
+
+\title{Line breaks in a four-corner\\[2pt]Poisson model of EUV lithography}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A pixel fails when the sum of four independent Poisson counts at its corners
+is at most a fixed threshold. Neighboring pixels share counts. We study
+the probability that failed pixels form a path across a strip of width $W$
+and length $H$. A straight crossing covers $A=2(W+1)$ corners. We determine
+all inclusion--exclusion terms through $A+3$ corners and denote their sum
+by $T$. For $W\ge3$ and $2^Wq^2<1$, where $q$ is the one-corner lower-tail
+probability, we bound the absolute error of $1-e^{-T}$ by an explicit
+multiple of $Hq^{A+4}$. The key observation is that all feasible positions
+for a single change of row in a given direction form an interval.
+A two-row example shows that the exponent $A+4$ is sharp in general.
+\end{abstract}
+
+\section{Introduction}
+
+In extreme ultraviolet (EUV) lithography, a local loss of exposure can
+leave a gap in a printed line. When does the gap extend across the line?
+Consider a negative-tone model of photon shot noise in which each pixel
+uses four corner counts. At threshold zero a failed pixel requires four
+empty corners. If a corner is empty with probability $q$, a row of $W$
+pixels fails with probability $q^{2(W+1)}$. Multiplying pixel marginals
+would give $q^{4W}$. Sharing counts changes even the leading exponent.
+
+De Bisschop~\cite{deBisschop} studies detection and empirical modeling of
+stochastic printing failures. Sasaki, Ishino and Nishikino~\cite{sasaki}
+use percolation to simulate line width roughness under photon shot noise.
+Our observable is a connected path across a finite rectangle. The box
+response and threshold are assumptions. We do not calibrate the Poisson
+mean to exposure dose or model optics, resist chemistry or wafer yield.
+
+Mertens~\cite{mertens} computes exact spanning probabilities for independent
+site percolation on square lattices. Here the random sites are pixels
+with shared inputs. Two sets covering equally many corners can have
+different joint failure probabilities. We group terms by the number of distinct corners
+while retaining the joint probability of each set.
+
+On a long strip the expected number of straight crossings can be of order
+one. Poisson approximation for dependent indicators, as in Arratia,
+Goldstein and Gordon~\cite{agg}, suggests estimating the probability of
+no crossing. Two paths whose switch positions differ by one column
+require only one more corner together than either path alone. Counting
+this overlap as an error would lose a term of the expansion. We account
+for it within each pair of adjacent rows before estimating the void
+probability by a direct recursion.
+
+Only one-row and two-row calculations enter the approximation. At fixed
+width and threshold, changing the strip length amounts to changing the
+multiplicities of these terms. Section~\ref{sec:finite} illustrates this
+point with two lengths at the same Poisson mean.
+
+\section{The model and the crossing bound}\label{sec:model}
+
+Take integers $W\ge3$, $H\ge1$ and $t\ge0$. Pixel $(c,r)$ has column
+$1\le c\le W$, row $1\le r\le H$ and corners
+\[
+ K(c,r)=\{c-1,c\}\times\{r-1,r\}.
+\]
+Put independent counts $N_v\sim\Pois(\lambda)$, $\lambda>0$, at all
+$(W+1)(H+1)$ corners. Pixel $u$ fails if $\sum_{v\in K(u)}N_v\le t$.
+A \emph{break} $B$ occurs if a path of failed pixels joins column $1$ to
+column $W$. Successive pixels share a side, and the strip has no
+wraparound.
+
+For a pixel set $U$, let $K(U)=\bigcup_{u\in U}K(u)$ be its
+\emph{footprint} and write $s(U)=|K(U)|$. Let $E_U$ be the event that
+all pixels of $U$ fail and $p(U)=\Pr(E_U)$. Set
+\[
+ A=2(W+1),\qquad L=2W-3,\qquad
+ q=\Pr\{N_v\le t\}=e^{-\lambda}\sum_{i=0}^{t}\frac{\lambda^i}{i!}.
+\]
+On $E_U$ every covered count is at most $t$, by nonnegativity. Summing
+the independent corner masses over the feasible assignments gives
+\begin{equation}\label{eq:weight}
+ \begin{aligned}
+ p(U)&=e^{-s(U)\lambda}\Phi_{U,t}(\lambda)\le q^{s(U)},\\
+ \Phi_{U,t}(x)
+ &=\sum_{\substack{n\in\{0,\ldots,t\}^{K(U)}\\
+              \sum_{v\in K(u)}n_v\le t\ \text{for all }u\in U}}
+          \ \prod_{v\in K(U)}\frac{x^{n_v}}{n_v!}.
+ \end{aligned}
+\end{equation}
+Thus $q$ refers to one corner. A single pixel fails with probability
+$\Pr\{\Pois(4\lambda)\le t\}$.
+
+\subsection{Straight rows and switches}
+
+Write $R_r=\{(c,r):1\le c\le W\}$ and $S_r=E_{R_r}$. For each
+\emph{ordered} pair $(a,b)$ of adjacent pixel rows, define the list
+\[
+ C^{ab}_j=
+ \begin{cases}
+ R_b, & j=1,\\
+ \{(c,a):1\le c\le j\}\cup\{(c,b):j\le c\le W\},
+     & 2\le j\le W-1,\\
+ R_a, & j=W.
+ \end{cases}
+\]
+An interior entry is a \emph{switch} from $a$ to $b$. It uses both
+pixels in column $j$. As $j$ increases, the prefix in row $a$ grows
+and the suffix in row $b$ shrinks. This explains why the destination
+row comes first and the starting row comes last.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\newcommand{\cornerdot}{\makebox(0,0){\smash{\raisebox{-2.25pt}{\footnotesize$\bullet$}}}}
+\newcommand{\bandgrid}{%
+  \linethickness{0.32pt}%
+  \multiput(0,0)(0,17){3}{\line(1,0){85}}%
+  \multiput(0,0)(17,0){6}{\line(0,1){34}}%
+  \multiput(0,17)(17,0){6}{\cornerdot}%
+  \put(-9,25.5){\makebox(0,0){\small $a$}}%
+  \put(-9,8.5){\makebox(0,0){\small $b$}}}
+\newcommand{\cellmark}{\makebox(0,0){\rule[-2.3pt]{4.6pt}{4.6pt}}}
+\begin{picture}(390,63)(-10,-19)
+  \put(6,0){\bandgrid
+    \multiput(0,34)(17,0){3}{\cornerdot}
+    \multiput(17,0)(17,0){5}{\cornerdot}
+    \multiput(8.5,25.5)(17,0){2}{\cellmark}
+    \multiput(25.5,8.5)(17,0){4}{\cellmark}
+    \put(42.5,-13){\makebox(0,0){\small $C_2$ \quad 14 corners}}}
+  \put(140,0){\bandgrid
+    \multiput(0,34)(17,0){4}{\cornerdot}
+    \multiput(34,0)(17,0){4}{\cornerdot}
+    \multiput(8.5,25.5)(17,0){3}{\cellmark}
+    \multiput(42.5,8.5)(17,0){3}{\cellmark}
+    \put(42.5,-13){\makebox(0,0){\small $C_3$ \quad 14 corners}}}
+  \put(275,0){\bandgrid
+    \multiput(0,34)(17,0){4}{\cornerdot}
+    \multiput(17,0)(17,0){5}{\cornerdot}
+    \multiput(8.5,25.5)(17,0){3}{\cellmark}
+    \multiput(25.5,8.5)(17,0){4}{\cellmark}
+    \put(42.5,-13){\makebox(0,0){\small $C_2\cup C_3$ \quad 15 corners}}}
+\end{picture}
+\caption{Two consecutive switches at width five. Squares mark the required
+pixels and dots mark their corners. Requiring both switches adds just one
+corner to either footprint.}\label{fig:step}
+\end{figure}
+
+Figure~\ref{fig:step} shows why consecutive entries require a subtraction.
+Define the signed sum
+\begin{equation}\label{eq:T}
+ T=\sum_{r=1}^H p(R_r)
+  +\sum_{|a-b|=1}\left[
+    \sum_{j=2}^{W-1}p(C^{ab}_j)
+   -\sum_{j=1}^{W-1}p(C^{ab}_j\cup C^{ab}_{j+1})
+  \right].
+\end{equation}
+The outer sum over pairs includes both orders, with $1\le a,b\le H$.
+Each straight row contributes positively only once.
+
+\subsection{Main result}
+
+Let $\M$ be the family of inclusion-minimal pixel sets containing a
+crossing. In the inclusion--exclusion expansion over $\M$, the
+\emph{signed multiplicity} at size $s$ is the sum of the signs of all
+terms whose union covers $s$ distinct corners.
+
+\begin{theorem}\label{thm:main}
+For all the parameters above, the part of the expansion of $\Pr(B)$
+with footprint size at most $A+3$ is exactly \eqref{eq:T}. The smallest
+size is $A$, and the signed multiplicities at $A,A+1,A+2,A+3$ are
+\begin{equation}\label{eq:counts}
+ \bigl(H,\ 0,\ 2(H-1)(W-2),\ -2(H-1)(W-1)\bigr).
+\end{equation}
+If $2^Wq^2<1$, then $T\ge0$ and
+\begin{equation}\label{eq:bound}
+ \left|\Pr(B)-(1-e^{-T})\right|
+ \le Hq^{A+4}\left[2^{2W}+\frac{2^{3W}}{1-2^Wq^2}+3L^2\right].
+\end{equation}
+\end{theorem}
+
+At $t=0$ the all-zero assignment is the sole feasible one in
+\eqref{eq:weight}, so each term of size $s$ has weight $q^s$.
+In particular,
+\[
+ T=Hq^A+2(H-1)(W-2)q^{A+2}-2(H-1)(W-1)q^{A+3}.
+\]
+For $t>0$ each term keeps its own polynomial. The estimate is absolute
+and requires no restriction on $Hq^A$. At fixed width it gives an error
+of $O(q^4)$ when $Hq^A$ stays bounded as $q$ tends to zero. For
+arbitrary lengths the right side can exceed one.
+
+\section{Crossings with small footprints}\label{sec:geom}
+
+We begin with the geometry of a single minimal crossing. Merely counting
+the number of pixels along a path loses track of shared corners. Counting
+the row interfaces crossed in each corner column gives a bound that
+survives horizontal backtracking.
+
+\begin{lemma}\label{lem:span}
+Let $U\in\M$ and let $b$ be the largest row of $U$ minus its smallest
+row. Then
+\begin{equation}\label{eq:span}
+ s(U)\ge A+2b.
+\end{equation}
+The only members of $\M$ of size $s(U)\le A+3$ are straight rows and
+switches. They cover $A$ and $A+2$ corners, respectively.
+\end{lemma}
+
+\begin{proof}
+Choose a simple crossing path in $U$. Minimality forces it to use every
+pixel of $U$. A chord would allow us to skip a nonempty segment of the
+path. A second visit to either end column would allow us to shorten it at
+that end. Hence the graph induced by $U$ is a path with exactly one
+pixel in each end column.
+
+For a corner column $d\in\{0,\ldots,W\}$ let $J_d$ be the set of pixel
+rows used by the path in columns $d,d+1$, ignoring nonexistent columns.
+Every $J_d$ is nonempty. The covered corner heights there are
+$J_d\cup(J_d-1)$, where $J_d-1=\{r-1:r\in J_d\}$. The height below
+$\min J_d$ gives at least one more height than $|J_d|$.
+
+Let $I_d$ be the set of distinct interfaces $(r,r+1)$ crossed by vertical
+path edges in those same two pixel columns. They form a subgraph of the
+integer line on $J_d$, so $|I_d|\le |J_d|-1$. Each of the $b$ interfaces
+between the extreme rows is crossed somewhere. An edge in column $c$
+registers its interface at both $d=c-1$ and $d=c$. Consequently
+\[
+ s(U)=\sum_{d=0}^W |J_d\cup(J_d-1)|
+ \ge\sum_{d=0}^W(2+|I_d|)\ge A+2b.
+\]
+
+A path with $b=0$ is straight. If $b\ge2$, the bound already excludes
+the path. Suppose $b=1$. Each column containing both rows supplies a
+vertical edge because the path is induced. Two such columns cannot be
+consecutive, as their four pixels would induce a cycle. Their bordering
+pairs of corner columns are therefore disjoint. Two or more vertical
+edges would add at least four corners to $A$.
+
+With one vertical edge, the path is horizontal on either side of it and
+changes rows at an interior column $j$. Exactly the corner columns
+$j-1,j$ contain three heights, giving $A+2$ corners. Conversely, each
+straight row or switch induces a path, and deleting any one of its
+pixels destroys the crossing.
+\end{proof}
+
+Let $\Wit$ consist of the straight rows and switches. We call its members
+the retained witnesses. We next identify which intersections between
+distinct witnesses occur before size $A+4$.
+
+\begin{lemma}\label{lem:pairs}
+Two distinct members of $\Wit$ cover $A+3$ corners together if they are
+consecutive entries of one ordered list. All other distinct pairs and
+all triples of distinct members cover at least $A+4$ corners.
+\end{lemma}
+
+\begin{proof}
+Fix a list and suppress the superscript $ab$. For $j<k$, the union
+$C_j\cup C_k$ uses row $a$ over corner columns $0,\ldots,k$ and row
+$b$ over corner columns $j-1,\ldots,W$. These ranges also hold when
+$j=1$ or $k=W$. Exactly $k-j+2$ columns contain contributions from both
+rows, giving three heights instead of two. Thus
+\begin{equation}\label{eq:joint}
+ s(C_j\cup C_k)=A+k-j+2.
+\end{equation}
+
+Two straight rows use at least $3(W+1)\ge A+4$ corners. If a pair
+containing a switch uses at least three pixel rows, a pixel outside
+the switch's band adds two corners at a new height to its $A+2$ corners.
+Within a band, \eqref{eq:joint} handles a switch paired with either
+straight row or with another switch of the same orientation. Opposite
+switches use both rows at each end of the strip. Their union has three
+heights in each of the four distinct corner columns $0,1,W-1,W$.
+
+Join consecutive entries by edges, identifying repeated copies of
+straight rows. Each edge has a switch endpoint since $W\ge3$. A switch
+lies on just one list. Its two neighbors are two places apart there and
+by \eqref{eq:joint} cover $A+4$ corners together. The graph has no
+triangle, so every triple contains a pair of size at least $A+4$.
+\end{proof}
+
+\begin{proof}[Proof of the expansion in Theorem~\ref{thm:main}]
+The finite inclusion--exclusion identity is
+\begin{equation}\label{eq:ie}
+ \Pr(B)=\sum_{\varnothing\ne\mathcal F\subseteq\M}
+  (-1)^{|\mathcal F|+1}\,p\left(\bigcup_{U\in\mathcal F}U\right).
+\end{equation}
+Any union containing an omitted minimal crossing has at least $A+4$
+corners by Lemma~\ref{lem:span}. Among the retained witnesses,
+Lemma~\ref{lem:pairs} leaves just the positive singletons and the
+negative consecutive pairs. Different edges cannot have the same pixel
+union, since it would then contain three distinct witnesses.
+There are $H$ straight rows and $2(H-1)$ lists, each with $W-2$
+switches and $W-1$ edges. This proves \eqref{eq:T} and \eqref{eq:counts}.
+\end{proof}
+
+There is also a formal interpretation of the exponent. Replace each
+factor $e^{-s\lambda}$ in \eqref{eq:ie} by $y^s$, retaining the factor
+$\Phi_{U,t}(\lambda)$ for the corresponding union $U$. The resulting
+polynomial $P(y)$ starts in degree $A$. Thus $-\log(1-P(y))$ agrees
+with $P(y)$ through degree $A+3$ since $2A>A+3$. To control the error
+at $y=e^{-\lambda}$ we turn to finite events. No convergence of this
+formal series is needed.
+
+\section{A bound for the crossing probability}\label{sec:prob}
+
+Write $B_0=\bigcup_{U\in\Wit} E_U$. We will first bound the probability
+of a crossing with no retained witness. For $B_0$ itself, the central
+step is to combine switches before estimating a probability of no
+occurrences. Throughout this section assume $2^Wq^2<1$.
+
+\subsection{Discarded paths}
+
+Every outcome in $B\setminus B_0$ contains an omitted minimal crossing.
+We can bound this event by summing probabilities of individual paths,
+avoiding the many intersections in \eqref{eq:ie}. For span one there
+are $H-1$ bands, each with at most $2^{2W}$ pixel subsets. Each omitted
+minimal path there covers at least $A+4$ corners. For span $b\ge2$ there
+are $H-b$ choices of the lowest row and at most $2^{W(b+1)}$ subsets per
+band. By \eqref{eq:weight} and \eqref{eq:span},
+\begin{equation}\label{eq:tail}
+ \begin{aligned}
+ 0\le\Pr(B)-\Pr(B_0)
+ &\le (H-1)2^{2W}q^{A+4}
+     +\sum_{b=2}^{H-1}(H-b)2^{W(b+1)}q^{A+2b}\\
+ &\le Hq^{A+4}\left[2^{2W}+\frac{2^{3W}}{1-2^Wq^2}\right].
+ \end{aligned}
+\end{equation}
+In the second line we replaced $H-b$ by $H$ and extended a geometric
+sum of ratio $2^Wq^2$. Empty sums are zero.
+
+\subsection{An interval of switch positions}\label{sec:interval}
+
+Fix an ordered pair $(a,b)$, omit its superscript and let
+$X_j=\ind_{E_{C_j}}$. For $j<\ell<k$, the prefix in $C_\ell$ lies in
+$C_k$ and the suffix lies in $C_j$. Hence
+$C_\ell\subseteq C_j\cup C_k$, even when one or both outer entries are
+straight rows. If $X_j=X_k=1$, then $X_\ell=1$. The successful indices
+therefore form an interval, possibly empty.
+
+A nonempty interval of $m$ integers contains $m-1$ consecutive pairs.
+This gives the pointwise identity
+\[
+ \sum_{j=1}^W X_j-\sum_{j=1}^{W-1}X_jX_{j+1}
+   =\ind_{\{\exists j:\,X_j=1\}} .
+\]
+Let $D^{ab}$ be the event that a switch from $a$ to $b$ occurs and
+neither straight row occurs. Removing the two positive endpoint terms
+from this identity gives
+\begin{equation}\label{eq:interval}
+ \sum_{j=2}^{W-1}X_j-\sum_{j=1}^{W-1}X_jX_{j+1}
+    =\ind_{D^{ab}}-\ind_{S_a\cap S_b}.
+\end{equation}
+Indeed the left side is $-1$ when both endpoints occur, zero when
+exactly one occurs, and the indicator of a switch otherwise.
+
+The events $D^{ab}$ and $D^{ba}$ are disjoint. If a switch from $a$
+to $b$ occurs at $j$ and the reverse switch occurs at $k$, their union
+fills row $b$ for $j\le k$ and row $a$ for $k\le j$. Define
+\[
+ D_r=D^{r,r+1}\cup D^{r+1,r}\quad(r<H),\qquad D_H=\varnothing,
+ \qquad F_r=S_r\cup D_r .
+\]
+The union defining $F_r$ is disjoint. If a retained witness occurs
+and no straight row fails, one of the $D_r$ occurs. Conversely, each
+$F_r$ supplies a retained witness. Thus $B_0=\bigcup_{r=1}^H F_r$. Write $f_r=\Pr(F_r)$ and
+$\mu=\sum_{r=1}^H f_r$. On taking expectations in \eqref{eq:interval}
+and summing over both orders in every band, we obtain
+\begin{equation}\label{eq:mean}
+ T=\mu-2\sum_{r=1}^{H-1}\Pr(S_r\cap S_{r+1}).
+\end{equation}
+The factor two comes from the two lists, even when $W=3$.
+
+Given $S_r$, the next straight row requires $W+1$ fresh corner counts
+to be at most $t$. These counts are independent of $S_r$. Thus
+$\Pr(S_r\cap S_{r+1})\le q^{W+1}\Pr(S_r)$. Since
+$\Pr(S_r)\le q^A$ and $\mu\ge\sum_r\Pr(S_r)$, we have
+\begin{equation}\label{eq:positive}
+ \begin{aligned}
+ 0\le\mu-T &\le 2(H-1)q^{A+W+1}\le 2Hq^{A+4},\\
+ T &\ge (1-2q^{W+1})\sum_{r=1}^H\Pr(S_r)\ge0 .
+ \end{aligned}
+\end{equation}
+Here $W+1\ge4$ and $q<2^{-W/2}<1/2$.
+
+\subsection{The probability of no retained crossing}
+
+The grouping has two useful features. First, $F_r$ depends only on
+corner rows $r-1,r,r+1$ that lie in the strip. It is therefore
+independent of the entire collection $\{F_i:i\le r-3\}$.
+Second, we have the bounds
+\begin{equation}\label{eq:local}
+ f_r\le Lq^A,\qquad
+ \Pr(F_i\cap F_r)\le L^2q^{A+4}\quad (1\le i<r\le H).
+\end{equation}
+Indeed, at most $1+2(W-2)=L$ witnesses can realize $F_r$, with only
+$R_H$ available for $F_H$. At each active index take the straight row
+if it occurs and otherwise take a switch in the indicated band.
+Switches consecutive on one list belong to the same index. A switch
+chosen through $D_r$ excludes both straight endpoints of its list.
+Thus the two selected witnesses at distinct indices are distinct and
+cannot be consecutive. A union bound over at most $L^2$ fixed pairs,
+using Lemma~\ref{lem:pairs} and \eqref{eq:weight}, proves the second
+estimate. This bound uses the unconditional probabilities of the fixed pairs.
+
+Let $V_i=\bigcap_{j=1}^i F_j^c$ and $v_i=\Pr(V_i)$, taking $V_i$ to be
+certain for $i\le0$. Put $\mathcal N_r=\{r-2,r-1\}\cap\{1,\ldots,r-1\}$.
+To estimate $\Pr(F_r\cap V_{r-1})$, replace $V_{r-1}$ by $V_{r-3}$.
+The difference of these nested events lies in
+$\bigcup_{j\in\mathcal N_r}F_j$. The same replacement in $f_r v_{r-1}$
+gives $f_r v_{r-3}=\Pr(F_r\cap V_{r-3})$ by independence. Thus
+\[
+ \begin{aligned}
+ |v_r-(1-f_r)v_{r-1}|
+ &=|\Pr(F_r\cap V_{r-1})-f_r v_{r-1}|\\
+ &\le\sum_{j\in\mathcal N_r}
+       \bigl[\Pr(F_r\cap F_j)+f_r f_j\bigr].
+ \end{aligned}
+\]
+The factors $1-f_r$ are in $[0,1]$, so iteration cannot enlarge
+earlier errors. Each step involves at most two predecessors.
+By \eqref{eq:local},
+\begin{equation}\label{eq:prod}
+ \left|v_H-\prod_{r=1}^H(1-f_r)\right|
+ \le 2HL^2\bigl(q^{A+4}+q^{2A}\bigr).
+\end{equation}
+
+For $0\le u\le1$, integrating $0\le 1-e^{-x}\le x$ from $0$ to $u$
+gives $0\le e^{-u}-(1-u)\le u^2/2$. Replacing the product factors
+one at a time therefore yields
+\begin{equation}\label{eq:exp}
+ \left|\prod_{r=1}^H(1-f_r)-e^{-\mu}\right|
+ \le \frac12\sum_{r=1}^H f_r^2\le \frac12 HL^2 q^{2A}.
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Since $v_H=1-\Pr(B_0)$ and $u\mapsto e^{-u}$ is $1$-Lipschitz for
+$u\ge0$, equations \eqref{eq:positive}, \eqref{eq:prod} and
+\eqref{eq:exp} give
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ \left|\Pr(B_0)-(1-e^{-T})\right|
+ &\le Hq^{A+4}\left[2+2L^2+\tfrac52 L^2q^{A-4}\right]\\
+ &\le 3HL^2q^{A+4}.
+ \end{aligned}
+\end{equation}
+Indeed, $L\ge3$ and
+$q^{A-4}=(q^2)^{W-1}<2^{-W(W-1)}\le 1/64$, so the bracket divided
+by $L^2$ is at most $2/9+2+5/128<3$. Adding \eqref{eq:tail}
+proves \eqref{eq:bound}.
+\end{proof}
+
+At $H=1$ we have $T=\Pr(B)=p(R_1)$, and the only error comes from
+replacing $1-T$ by $e^{-T}$. At $H=2$ there is one band and the sum
+over $b\ge2$ in \eqref{eq:tail} is empty. No additional rows enter
+the estimates at either boundary.
+
+\section{Sharpness and limits of the approximation}\label{sec:limits}
+
+\begin{proposition}\label{prop:sharp}
+At $W=3$, $H=2$ one has $\Pr(B)-T=\Pr(S_1\cap S_2)$ for every
+$t\ge0$. At $t=0$,
+\[
+ \lim_{q\downarrow0}
+ \frac{\Pr(B)-(1-e^{-T})}{q^{A+4}}=1 .
+\]
+\end{proposition}
+
+\begin{proof}
+There is just one interior column, so all minimal crossings are retained.
+The event $D_1$ excludes both straight rows. Hence
+\[
+ \Pr(B)=\Pr(S_1)+\Pr(S_2)+\Pr(D_1)-\Pr(S_1\cap S_2).
+\]
+Equation \eqref{eq:mean} subtracts the last intersection twice, proving
+the first claim. At zero threshold the two straight rows jointly
+require all twelve corners to be empty. Consequently
+\[
+ T=2q^8+2q^{10}-4q^{11},\qquad \Pr(B)=T+q^{12}.
+\]
+Since $0\le T-(1-e^{-T})\le T^2/2=O(q^{16})$ for small $q$, the ratio
+tends to one.
+\end{proof}
+
+This rules out a smaller order of error throughout the stated class for
+the same approximation. It leaves open the best prefactor in
+\eqref{eq:bound} and the behavior at each fixed positive threshold.
+
+\subsection{Equal sizes can give different probabilities}
+
+Take $W=4$, $H=2$ and $t=1$. In the list from row $1$ to row $2$ let
+$U=C_1\cup C_2$ and $V=C_2\cup C_3$. Both cover thirteen corners.
+By \eqref{eq:weight}, the coefficient of $x^k$ counts the $k$-element
+sets of corners at which one can place ones, with at most one per
+constrained pixel. Equivalently, $\Phi_{U,1}$ is the independence
+polynomial of the graph on $K(U)$ joining two corners if they share a
+pixel of $U$.
+
+For $U$, the constrained pixels are columns $1$ to $2$ in row $1$ and
+all of row $2$. One feasible placement of five ones is
+\[
+ (0,0),\quad (2,0),\quad (0,2),\quad (2,2),\quad (4,2).
+\]
+For $V$, the constrained pixels are columns $1$ to
+$3$ in row $1$ and $2$ to $4$ in row $2$. The four pixels
+$(1,1),(3,1),(2,2),(4,2)$ cover its footprint, so at most four ones
+are possible. Enumerating the subsets of each footprint gives
+\[
+ \begin{aligned}
+ \Phi_{U,1}(x)&=1+13x+48x^2+56x^3+21x^4+2x^5,\\
+ \Phi_{V,1}(x)&=1+13x+48x^2+60x^3+25x^4 .
+ \end{aligned}
+\]
+At $\lambda=1$ the two probabilities are $141e^{-13}$ and $147e^{-13}$.
+Thus even consecutive-pair terms of the same size can require distinct
+weights.
+
+\subsection{Width and intensity restrictions}
+
+At width two a crossing must use a horizontal edge, which is already a
+full row. For $W=H=2$ and $t=0$, ordinary inclusion--exclusion gives
+$2q^6-q^9$. The two ordered lists would repeat the same endpoint pair,
+giving coefficient $-2$ at size nine. The restriction $W\ge3$ prevents
+this duplication.
+
+The condition $2^Wq^2<1$ is sufficient for the geometric sum in
+\eqref{eq:tail}. It need not be sharp. Outside this range, even the
+nonnegativity of $T$ can fail. At $W=H=3$, $t=0$, $q=15/16$,
+\[
+ T=q^8(3+4q^2-8q^3)=-\frac{39}{512}q^8,
+\]
+so $1-e^{-T}$ is negative. Exact finite identities remain valid there.
+For instance, Proposition~\ref{prop:sharp} gives $\Pr(B)=33/4096$
+at $W=3$, $H=2$, $t=0$, $q=1/2$.
+
+\section{Finite verification and numerical examples}\label{sec:finite}
+
+The proof of Theorem~\ref{thm:main} applies to all the stated parameters
+and uses no computation. The accompanying program \texttt{verify.py}
+tests the geometry on seven finite strips, evaluates a complete
+probability polynomial by two methods on one strip, and checks the
+finite examples in Section~\ref{sec:limits} and below.
+
+\subsection{Enumeration of crossing masks}
+
+For each subset of failed pixels, flood fill from the left side tests
+whether the right side is reachable. A crossing mask is minimal if every
+single-pixel deletion loses the crossing, by monotonicity. Starting
+with coefficient $-1$ on the empty set, the program processes one
+minimal set at a time. For each existing mask $U$ with coefficient $d$,
+it adds $-d$ to the coefficient of the union of $U$ with that minimal
+set, using the coefficients before the step. Deleting the empty key at
+the end gives precisely the signed coefficients in \eqref{eq:ie}.
+Independently, Boolean M\"obius inversion of the full crossing indicator
+gives the same coefficients at every mask.
+
+\begin{table}[ht]
+\centering
+\caption{Enumeration by width and length. The union count includes
+nonempty unions whose signed coefficient vanishes. The last column
+gives the four signed multiplicities in \eqref{eq:counts}.}
+\label{tab:masks}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+$W\times H$ & Masks & Crossing & Minimal & Unions & Signed counts\\
+\midrule
+$3\times1$  & 8          & 1         & 1   & 1      & $(1,0,0,0)$\\
+$3\times2$  & 64         & 17        & 4   & 9      & $(2,0,2,-4)$\\
+$3\times3$  & 512        & 197       & 9   & 50     & $(3,0,4,-8)$\\
+$3\times6$  & 262\,144   & 167\,337  & 36  & 5\,147 & $(6,0,10,-20)$\\
+$4\times4$  & 65\,536    & 22\,193   & 36  & 1\,112 & $(4,0,12,-18)$\\
+$5\times3$  & 32\,768    & 5\,503    & 37  & 561    & $(3,0,12,-16)$\\
+$10\times2$ & 1\,048\,576 & 8\,119   & 110 & 1\,523 & $(2,0,16,-18)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On each grid in Table~\ref{tab:masks} the program checks the span
+inequality, all retained pairs and triples, and each mask and sign
+through $A+3$. For the row identity it suffices to test all distinct
+unions and the empty mask. Indeed, replacing a failed mask by the union
+of the minimal crossings it contains preserves every retained witness
+indicator. This also tests separation of selected witnesses at the two
+distances used in the void probability recursion.
+
+\subsection{Two evaluations on the three-by-six strip}
+
+At $W=3$, $H=6$ and $t=2$, the program compares the full probability
+for all $\lambda>0$, including every footprint size. Give the four
+possible count classes $0,1,2,\ge3$ the respective formal weights
+\[
+ 2,\qquad 2x,\qquad x^2,\qquad z-2-2x-x^2.
+\]
+At $x=\lambda$, $z=2e^\lambda$, division by $z$ gives the four
+probabilities. There are $28$ corners, so both calculations have common
+denominator $z^{28}$.
+
+\paragraph{Signed unions.}
+For each of the $5\,147$ nonempty unions, a recursion sums assignments
+on the covered corners. After reading one corner row, it records for
+each constrained pixel below that row the residual capacity $2$ minus
+the sum of the two counts already read. The next corner row must meet
+these capacities. Each free corner contributes a factor $z$. The
+signed combination of these weights gives the first numerator.
+
+\paragraph{Direct transfer.}
+Independently, enumerate the $4^4$ assignments of count classes on one
+corner row. Keep the three adjacent sums, each capped at three.
+Two successive such triples determine which pixels between them fail.
+At width three, a crossing exists precisely when a consecutive run of
+failed middle pixels touches a failed pixel on each side. To see
+necessity, take the last left visit before a path first reaches the
+right side. All intervening pixels lie in the middle column. Conversely,
+the two contacts and the intervening run give a path.
+
+The transfer records the current triple and the sides touched by the
+current run. A healthy middle pixel resets the contacts. A run touching
+both sides removes the state from the surviving mass. Subtracting the
+surviving mass from $z^{28}$ gives the second numerator without using
+any list of paths.
+
+\paragraph{Exact comparison.}
+The $x$-degree is at most $56$, so $x^iz^j\mapsto X^{i+57j}$
+separates monomials. For $X=2^{112}$ the integer comparison is
+injective on the two numerators. Indeed, the absolute sum of signed
+union coefficients is $6\,375$. A constrained corner has total
+coefficient norm at most $2+2+1=5$, and a free factor $z$ has norm
+one. In the direct sum over crossing assignments the four classes
+have total norm $2+2+1+6=11$. Hence the sum of the absolute values of
+the coefficients of the difference is bounded by
+\[
+ 6\,375\cdot5^{28}+11^{28}<X/2 .
+\]
+Equality of the two evaluated integers forces the constant digit of the
+difference to vanish modulo $X$, hence to vanish as an integer. Dividing
+by $X$ and repeating proves equality coefficient by coefficient.
+
+Writing the result as $\sum_{s=8}^{28}e^{-s\lambda}\mathcal C_s(\lambda)$,
+we obtain the following coefficients in increasing powers of $\lambda$.
+Here $s$ indexes footprint size.
+\[
+\begin{array}{c@{\qquad}l}
+ s & \text{Coefficients of } \mathcal C_s\\
+ \midrule
+  8 & 6,\ 48,\ 192,\ 336,\ 264\\
+  9 & 0\\
+ 10 & 10,\ 100,\ 500,\ 1280,\ 1800,\ 1280,\ 490,\ 100,\ 10\\
+ 11 & -20,\ -220,\ -1210,\ -3500,\ -5740,\ -5060,\ -2290,\ -480,\ -145/4
+\end{array}
+\]
+Their constant terms are the signed counts $(6,0,10,-20)$ since
+$\Phi_{U,t}(0)=1$. At the next order, $\mathcal C_{12}(0)=13$.
+
+\subsection{Two lengths at the same corner intensity}
+
+Take $W=3$, $t=2$, $\lambda=16$, so $q=145e^{-16}$. All endpoints
+below are rounded outwards using rational arithmetic. For $x\ge0$ and
+$x<n+2$, the positive series for $e^x$ after degree $n$ has tail at most
+\[
+ \frac{x^{n+1}}{(n+1)!}\,\frac{1}{1-x/(n+2)}.
+\]
+Taking reciprocals of the lower and upper bounds encloses $e^{-x}$.
+For a negative coefficient the endpoint choices are reversed.
+
+At $H=6$ the complete polynomial and the inequalities
+$T-T^2/2\le1-e^{-T}\le T$ give
+\[
+ \begin{aligned}
+ \Pr(B)&\in[4.81715294596,4.81715294597]\,10^{-49},\\
+ \Pr(B)-(1-e^{-T})&\in[3.74816182983,3.74816182984]\,10^{-72}.
+ \end{aligned}
+\]
+The upper endpoint of the error is below a lower bound on the right
+side of \eqref{eq:bound}.
+
+To illustrate a strip with $T>1$, take the mathematical length
+$H=2\cdot10^{49}$. Translation invariance in \eqref{eq:T} scales the
+six-row straight contribution by $H/6$ and the other contributions
+by $(H-1)/5$. This gives
+\[
+ \begin{aligned}
+ T&\in[1.605717648673,1.605717648674],\\
+ 1-e^{-T}&\in[0.799254561493,0.799254561494].
+ \end{aligned}
+\]
+The right side of \eqref{eq:bound} is less than $4.3\cdot10^{-6}$.
+Using its unrounded upper bound gives
+\[
+ \Pr(B)\in[0.799250263,0.799258860].
+\]
+This last interval uses Theorem~\ref{thm:main}. Only the six-row
+probability was evaluated from the full polynomial.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper.
+AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+
+\bibitem{agg}
+R.~Arratia, L.~Goldstein and L.~Gordon.
+Two moments suffice for Poisson approximations: The Chen--Stein method.
+\emph{Ann. Probab.} \textbf{17} (1989), no.~1, 9--25.
+\doi{10.1214/aop/1176991491}.
+
+\bibitem{deBisschop}
+P.~De Bisschop.
+Stochastic printing failures in extreme ultraviolet lithography.
+\emph{J. Micro/Nanolithogr. MEMS MOEMS} \textbf{17} (2018), no.~4,
+041011. \doi{10.1117/1.JMM.17.4.041011}.
+
+\bibitem{mertens}
+S.~Mertens.
+Exact site-percolation probability on the square lattice.
+\emph{J. Phys. A: Math. Theor.} \textbf{55} (2022), no.~33, 334002.
+\doi{10.1088/1751-8121/ac4195}.
+
+\bibitem{sasaki}
+A.~Sasaki, M.~Ishino and M.~Nishikino.
+An estimation of line width roughness of photoresists due to photon
+shot noise for extreme ultraviolet lithography using the percolation model.
+\emph{Jpn. J. Appl. Phys.} \textbf{58} (2019), no.~5, 055002.
+\doi{10.7567/1347-4065/ab06bc}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
