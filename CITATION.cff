@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying paper when using these results or the verification program."
+type: software
+license: CC-BY-4.0
+message: "Please cite the accompanying paper when using these results, the Lean proofs or the verification program."
 title: "Line breaks in a four-corner Poisson model of EUV lithography"
 authors: &authors
   - family-names: Wu
@@ -9,8 +11,12 @@ authors: &authors
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
-version: "1.0.0"
-date-released: "2026-12-28"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+version: "1.0.1"
+date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/euv-lithography-shot-noise-exact-stochastic-bounds"
 keywords:
   - EUV lithography
@@ -18,11 +24,13 @@ keywords:
   - dependent site percolation
   - crossing probabilities
   - Poisson approximation
+  - Lean 4
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Line breaks in a four-corner Poisson model of EUV lithography"
   authors: *authors
   year: 2026
   month: 12
-  version: "1.0.0"
+  version: "1.0.1"
+  date-released: "2026-12-29"
   url: "https://github.com/zxcipo753/euv-lithography-shot-noise-exact-stochastic-bounds"

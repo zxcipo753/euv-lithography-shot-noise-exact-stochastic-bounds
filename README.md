@@ -1,6 +1,6 @@
 # Line breaks in a four-corner Poisson model of EUV lithography
 
-**Peiwei Wu and Qian Peng** · December 28, 2026 · v1.0.0
+**Peiwei Wu and Qian Peng** · December 28, 2026 · v1.0.1
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
 
@@ -27,6 +27,12 @@ $$
 
 The bound controls absolute error. For very long strips its right side can exceed one. Proposition 4 shows that the exponent $A+4$ is sharp in general for this approximation.
 
+## Lean 4 companion
+
+The companion archive `Euv-lean4-e2e-v101.tar.gz` contains the proofs of Theorem 1, Lemmas 2 and 3, and Proposition 4. Start with `SCOPE.md` for the correspondence between the paper and `Euv.lean`. The proofs include the equality between the finite calculation that pools counts above the threshold and the iterated sums over independent Poisson counts.
+
+The finite enumerations, transfer calculation, polynomial table and numerical intervals in Section 6 are separate Python checks. The Lean proofs do not use their output.
+
 ## Reproduce the finite checks
 
 Run from the repository root with Python 3.9 or later. The verifier uses only the standard library and needs no network access or input files. Keep assertions enabled.
@@ -48,22 +54,25 @@ The general proof is analytic. The verifier's “stronger” error budget uses t
 
 ## Check the files and rebuild the paper
 
-Check the distributed files before rebuilding. The manifest covers the other five files in this directory.
+Check the distributed files before rebuilding. `SHA256SUMS.txt` covers only `CITATION.cff`, `README.md`, `main.pdf`, `main.tex` and `verify.py`. It excludes `.zenodo.json` and `SHA256SUMS.txt` itself. The companion archive has its own manifest.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-On systems with GNU coreutils, use `sha256sum -c SHA256SUMS.txt`. To rebuild separately, use pdfLaTeX from a current TeX Live distribution with Latin Modern, Geometry, AMS packages, Booktabs and Hyperref. The figure and bibliography are in the source.
+On systems with GNU coreutils, use `sha256sum -c SHA256SUMS.txt`. To rebuild the paper in a separate directory, run Tectonic from the repository root. The figure and bibliography are in the source.
 
 ```sh
 mkdir -p build
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
+tectonic --outdir build main.tex
 ```
 
 The rebuilt paper is `build/main.pdf`. PDF timestamps can change the checksum of a local build.
 
 ## Citation
 
-Peiwei Wu and Qian Peng. *Line breaks in a four-corner Poisson model of EUV lithography*. December 28, 2026. GitHub release v1.0.0, `zxcipo753/euv-lithography-shot-noise-exact-stochastic-bounds`. See [CITATION.cff](CITATION.cff) for the author identifiers and preferred citation.
+Peiwei Wu and Qian Peng. *Line breaks in a four-corner Poisson model of EUV lithography*. December 28, 2026. Companion v1.0.1, [GitHub repository](https://github.com/zxcipo753/euv-lithography-shot-noise-exact-stochastic-bounds). See [CITATION.cff](CITATION.cff) for the author identifiers and preferred citation.
+
+## Author contributions and use of AI
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

@@ -1,0 +1,35 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Line breaks in a four-corner Poisson model of EUV lithography",
+  "version": "1.0.1",
+  "publication_date": "2026-12-29",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "A pixel fails when the sum of four independent Poisson counts at its corners is at most a fixed threshold. Neighboring pixels share counts. We study the probability that failed pixels form a path across a strip of width W and length H. A straight crossing covers A = 2(W + 1) corners. We determine all inclusion–exclusion terms through A + 3 corners and denote their sum by T. For W ≥ 3 and 2^W q² < 1, where q is the one-corner lower-tail probability, we bound the absolute error of 1 − exp(−T) by an explicit multiple of H q^(A+4). The key observation is that all feasible positions for a single change of row in a given direction form an interval. A two-row example shows that the exponent A + 4 is sharp in general. The Lean 4 companion proves the four numbered results and identifies the finite crossing and joint failure probabilities with iterated sums over unrestricted Poisson counts.",
+  "keywords": [
+    "EUV lithography",
+    "photon shot noise",
+    "dependent site percolation",
+    "crossing probabilities",
+    "Poisson approximation",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/euv-lithography-shot-noise-exact-stochastic-bounds",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

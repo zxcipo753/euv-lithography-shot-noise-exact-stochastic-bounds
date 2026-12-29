@@ -716,10 +716,30 @@ Using its unrounded upper bound gives
 This last interval uses Theorem~\ref{thm:main}. Only the six-row
 probability was evaluated from the full polynomial.
 
+\section*{Formalization}
+
+In Lean~4, \texttt{Euv.theorem\_one} proves the expansion and error bound.
+The geometric results \texttt{Euv.lemma\_two} and \texttt{Euv.lemma\_three}
+classify small crossings and bound the footprints of pairs and triples.
+The proof of \texttt{Euv.proposition\_four} gives the two-row identity
+and sharpness limit. The companion also proves that pooling
+counts above $t$ at $t+1$ preserves the crossing and joint failure
+probabilities defined by iterated sums over all Poisson counts.
+
+The formal proof derives the span bound by dilating the pixel set in
+each coordinate. It bounds the number of possible starting rows by $H$
+for every span and compares the void probability directly with $e^{-\mu}$.
+Using $u^2$ in place of $u^2/2$ for the exponential remainder changes
+the coefficient of $L^2q^{A-4}$ in \eqref{eq:budget} from $5/2$ to $3$.
+Since $q^{A-4}\le 1/8$ and $L\ge3$, the final bound is unchanged.
+
+The finite enumerations, transfer calculation, polynomial table and
+numerical intervals in Section~\ref{sec:finite} are independent Python
+checks in \texttt{verify.py}, outside the Lean proofs.
+
 \section*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper.
-AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begingroup
 \small
